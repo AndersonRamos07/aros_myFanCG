@@ -100,7 +100,7 @@ public class Shift {
         sb.append(", apps=").append(apps);
         sb.append(", kmEnd=").append(kmEnd);
         sb.append(", total=").append(somar());
-        sb.append("totalKm=").append(kmEnd - kmStart);
+        sb.append(", totalKm=").append(kmEnd - kmStart);
         sb.append('}');
         return sb.toString();
     }
