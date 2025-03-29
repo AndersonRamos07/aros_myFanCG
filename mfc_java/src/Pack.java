@@ -1,9 +1,9 @@
 
-public class Packot {
+public class Pack {
     public String app;
     public double total;
 
-    public Packot(String pApp, double pTotal)
+    public Pack(String pApp, double pTotal)
     {
         this.app = pApp;
         this.total = pTotal;

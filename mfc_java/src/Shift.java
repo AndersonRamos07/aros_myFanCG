@@ -3,14 +3,14 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-public class Shiftar {
+public class Shift {
     public Date data;
     public double kmStart;
-    public List<Packot> apps;
+    public List<Pack> apps;
     public double kmEnd;
     public boolean isBegin = false;
 
-    public Shiftar(double pKmStart, Packot pApp)
+    public Shift(double pKmStart, Pack pApp)
     {
         this.data = new Date();
         this.kmStart = pKmStart;
@@ -20,7 +20,7 @@ public class Shiftar {
         System.out.println(this.apps);
     }
 
-    public Shiftar(double pKmStart, Packot pApp, double pKmEnd)
+    public Shift(double pKmStart, Pack pApp, double pKmEnd)
     {
         this.data = new Date();
         this.kmStart = pKmStart;
@@ -31,9 +31,13 @@ public class Shiftar {
         this.isBegin = false;
     }
 
-    public Shiftar(List<Packot> apps) {
+    public Shift(List<Pack> apps) {
         this.apps = apps;
     }
+
+    public void add(Pack pApp){
+        this.apps.add(pApp);
+    };
 
     public Date getData (){
         return this.data;
@@ -57,11 +61,11 @@ public class Shiftar {
         this.kmEnd = km;
     };
 
-    public List<Packot> getApps() {
+    public List<Pack> getApps() {
         return apps;
     }
 
-    public void setApps(List<Packot> apps) {
+    public void setApps(List<Pack> apps) {
         this.apps = apps;
     }
 
@@ -72,7 +76,7 @@ public class Shiftar {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("Shiftar{");
+        sb.append("Shift{");
         sb.append("data=").append(data);
         sb.append(", kmStart=").append(kmStart);
         sb.append(", apps=").append(apps);

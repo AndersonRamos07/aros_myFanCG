@@ -2,13 +2,15 @@ public class Main{
     public static void main(String[] args)
     {
 
-        Packot pack1 = new Packot("Uber", 150.00);
-        Packot pack2 = new Packot("Lalamove", 50.00);
-        Shiftar shift1 = new Shiftar(34526.8, pack1, 34577.5);
-        Shiftar shift2 = new Shiftar(34526.8, pack2, 34577.5);
+        Pack pack1 = new Pack("Uber", 150.00);
+        Pack pack2 = new Pack("Lalamove", 50.00);
+        Shift shift1 = new Shift(34526.8, pack1, 34577.5);
+        Shift shift2 = new Shift(34526.8, pack2, 34577.5);
+
+        shift1.add(pack2);
 
         System.out.println(shift1.toString());
-        shift2.toString();
+        System.out.println(shift2.toString());
         /*
         //TODO:
 
