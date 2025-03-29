@@ -7,7 +7,7 @@ public class Pack {
     {
         this.app = pApp;
         this.total = pTotal;
-        System.out.println("Pack criado: "+this.app+" , "+this.total);
+        //System.out.println("Pack criado: "+this.app+" , "+this.total);
     }
 
     public String getApp (){
@@ -23,5 +23,15 @@ public class Pack {
     public double setTotal (double pTotal){
         this.total = pTotal;
         return 0;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Pack{");
+        sb.append("app=").append(app);
+        sb.append(", total=").append(total);
+        sb.append('}');
+        return sb.toString();
     }
 }
