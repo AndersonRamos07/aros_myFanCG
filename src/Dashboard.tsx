@@ -106,10 +106,10 @@ export const Dashboard = ({ all, inPeriod, currentKm, beforeByType }: Props) => 
                     {byType.map((b) => (
                         <div key={b.t}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, gap: 8 }}>
-                                <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                                    <Dot color={TYPE_COLOR[b.t]} /> {TYPE_LABEL[b.t]} <span style={{ color: C.muted }}>({b.n})</span>
+                                <span style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#FFFFFF' }}>
+                                    <Dot color={TYPE_COLOR[b.t]} /> {TYPE_LABEL[b.t]} <span style={{ color: '#FFFFFF' }}>({b.n})</span>
                                 </span>
-                                <span style={{ fontFamily: mono, fontWeight: 600 }}>{brl(b.v)}</span>
+                                <span style={{ fontFamily: mono, fontWeight: 600, color: '#FFFFFF' }}>{brl(b.v)}</span>
                             </div>
                             <Segments frac={b.v / max} color={TYPE_COLOR[b.t]} />
                         </div>
