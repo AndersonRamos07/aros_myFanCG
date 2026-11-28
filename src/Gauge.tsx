@@ -38,11 +38,11 @@ export const Odometer = ({ km }: { km: number }) => {
     const whole = digits.slice(0, -1);
     const lastDigit = digits[digits.length - 1];
     const cell = (d: string, light: boolean, extraHeight = 0) => (
-        <span style={{ fontFamily: mono, fontSize: 30, fontWeight: 700, width: 28, height: 44 + extraHeight, alignSelf: 'flex-end', display: 'flex', alignItems: 'center', justifyContent: 'center', background: light ? '#FFFFFF' : '#000', color: light ? '#000000' : '#FFFFFF', border: `1px solid ${C.line}`, borderRadius: 4 }}>{d}</span>
+        <span style={{ fontFamily: mono, fontSize: 30, fontWeight: 700, width: 28, height: 44 + extraHeight, alignSelf: 'flex-start', display: 'flex', alignItems: 'center', justifyContent: 'center', background: light ? '#FFFFFF' : '#000', color: light ? '#000000' : '#FFFFFF', border: `1px solid ${C.line}`, borderRadius: 4 }}>{d}</span>
     );
     return (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }} aria-label={`Hodômetro ${km} km`}>
-            <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3 }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 3 }}>
                 {whole.map((d, i) => <React.Fragment key={i}>{cell(d, false)}</React.Fragment>)}
                 {cell(lastDigit, true, 4)}
             </div>
