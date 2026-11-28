@@ -18,7 +18,7 @@ import { Db, Period, Rec, RecType, TYPE_LABEL, Vehicle, loadDb, periodStart, sav
 import { C, Field, H2, Section, btn, input } from './ui';
 import { MobileShell, Tab } from './MobileShell';
 import { Dashboard } from './Dashboard';
-import { History } from './History';
+import { History , iconBtn } from './History';
 import { RecordForm } from './RecordForm';
 
 export const App = () => {
@@ -71,6 +71,12 @@ export const App = () => {
     const [vPlate, setVPlate] = useState('');
     const [vKm, setVKm] = useState('');
     const [tab, setTab] = useState<Tab>('painel');
+    const [showPeriod, setShowPeriod] = useState(true);
+    const [editingVeh, setEditingVeh] = useState<string | null>(null);
+    const [evName, setEvName] = useState('');
+    const [evPlate, setEvPlate] = useState('');
+    const [evKm, setEvKm] = useState('');
+    const [vehDel, setVehDel] = useState<string | null>(null);
 
     const vehicle = db.vehicles.find((v) => v.id === db.activeVehicleId) || db.vehicles[0];
     const vRecs = useMemo(() => db.records.filter((r) => r.vehicleId === vehicle?.id), [db, vehicle]);
@@ -99,6 +105,19 @@ export const App = () => {
         const v: Vehicle = { id: uid(), name: vName.trim(), plate: vPlate.trim(), initialKm: Number(vKm) || 0 };
         setDb({ ...db, vehicles: [...db.vehicles, v], activeVehicleId: v.id });
         setVehForm(false); setVName(''); setVPlate(''); setVKm('');
+    };
+    const editVehicle = (v: Vehicle, name: string, plate: string, km: number) => {
+        setDb({ ...db, vehicles: db.vehicles.map((x) => (x.id === v.id ? { ...x, name, plate, initialKm: km } : x)) });
+    };
+    const delVehicle = (v: Vehicle) => {
+        if (db.vehicles.length <= 1) return;
+        const remaining = db.vehicles.filter((x) => x.id !== v.id);
+        setDb({
+            ...db,
+            vehicles: remaining,
+            records: db.records.filter((r) => r.vehicleId !== v.id),
+            activeVehicleId: v.id === db.activeVehicleId ? remaining[0].id : db.activeVehicleId,
+        });
     };
     const exportCsv = async () => {
         const head = 'data;tipo;km;valor;litros;descricao\n';
@@ -135,11 +154,20 @@ export const App = () => {
     );
 
     const periodChips = (
-        <div style={{ display: 'flex', gap: 6, overflowX: 'auto', padding: '12px 0', margin: '0 -16px', paddingLeft: 16, paddingRight: 16 }} aria-label="Período">
-            {periods.map(([p, l]) => (
-                <button key={p} onClick={() => setPeriod(p)} aria-pressed={period === p} style={chip(period === p)}>{l}</button>
-            ))}
-        </div>
+        <>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: 12 }}>
+                <button onClick={() => setShowPeriod((s) => !s)} style={{ border: 'none', background: 'none', color: C.accent, fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>
+                    {showPeriod ? 'Ocultar período' : 'Mostrar período'}
+                </button>
+            </div>
+            {showPeriod && (
+                <div style={{ display: 'flex', gap: 6, overflowX: 'auto', padding: '4px 0 12px', margin: '0 -16px', paddingLeft: 16, paddingRight: 16 }} aria-label="Período">
+                    {periods.map(([p, l]) => (
+                        <button key={p} onClick={() => setPeriod(p)} aria-pressed={period === p} style={chip(period === p)}>{l}</button>
+                    ))}
+                </div>
+            )}
+        </>
     );
 
     return (
@@ -204,11 +232,34 @@ export const App = () => {
                         const on = v.id === vehicle?.id;
                         const n = db.records.filter((r) => r.vehicleId === v.id).length;
                         return (
-                            <button key={v.id} onClick={() => { setDb({ ...db, activeVehicleId: v.id }); setTab('painel'); }}
-                                style={{ textAlign: 'left', background: C.paper, border: `${on ? 2 : 1}px solid ${on ? C.accent : C.line}`, borderRadius: 10, padding: '12px 14px', cursor: 'pointer', fontFamily: 'inherit', color: C.ink }}>
-                                <div style={{ fontWeight: 700, fontSize: 16 }}>{v.name}</div>
-                                <div style={{ fontSize: 13, color: C.muted }}>{v.plate || 'Sem placa'} · {n} registros{on ? ' · em uso' : ''}</div>
-                            </button>
+                            editingVeh === v.id ? (
+                                <div key={v.id} style={{ background: C.paper, border: `1px solid ${C.line}`, borderRadius: 10, padding: 14, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                                    <Field label="Modelo"><input style={input} value={evName} onChange={(e) => setEvName(e.target.value)} /></Field>
+                                    <Field label="Placa"><input style={input} value={evPlate} onChange={(e) => setEvPlate(e.target.value)} /></Field>
+                                    <Field label="Km inicial"><input inputMode="numeric" style={input} value={evKm} onChange={(e) => setEvKm(e.target.value)} /></Field>
+                                    <div style={{ display: 'flex', gap: 8 }}>
+                                        <button style={{ ...btn(true), flex: 1 }} onClick={() => { editVehicle(v, evName.trim() || v.name, evPlate.trim(), Number(evKm) || 0); setEditingVeh(null); }}>Salvar</button>
+                                        <button style={btn()} onClick={() => setEditingVeh(null)}>Cancelar</button>
+                                    </div>
+                                </div>
+                            ) : (
+                                <div key={v.id}
+                                    style={{ display: 'flex', alignItems: 'center', gap: 8, background: C.paper, border: `${on ? 2 : 1}px solid ${on ? C.accent : C.line}`, borderRadius: 10, padding: '12px 14px' }}>
+                                    <button onClick={() => { setDb({ ...db, activeVehicleId: v.id }); setTab('painel'); }}
+                                        style={{ flex: 1, minWidth: 0, textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', color: C.ink, padding: 0 }}>
+                                        <div style={{ fontWeight: 700, fontSize: 16 }}>{v.name}</div>
+                                        <div style={{ fontSize: 13, color: C.muted }}>{v.plate || 'Sem placa'} · {n} registros{on ? ' · em uso' : ''}</div>
+                                    </button>
+                                    <button onClick={() => { setEditingVeh(v.id); setEvName(v.name); setEvPlate(v.plate); setEvKm(String(v.initialKm)); }} style={iconBtn} aria-label="Editar veículo" title="Editar">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                                    </button>
+                                    <button onClick={() => { if (db.vehicles.length <= 1) return; if (vehDel === v.id) { delVehicle(v); setVehDel(null); } else { setVehDel(v.id); } }}
+                                        disabled={db.vehicles.length <= 1} style={{ ...iconBtn, opacity: db.vehicles.length <= 1 ? 0.4 : 1, borderColor: vehDel === v.id ? C.danger : C.line, color: vehDel === v.id ? C.danger : C.ink }}
+                                        aria-label="Excluir veículo" title={db.vehicles.length <= 1 ? 'Mantenha ao menos um veículo' : vehDel === v.id ? 'Confirmar exclusão' : 'Excluir'}>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" /></svg>
+                                    </button>
+                                </div>
+                            )
                         );
                     })}
                     {vehForm ? (
