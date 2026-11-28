@@ -34,18 +34,17 @@ export const Gauge = ({ value, max, label, unit, display }: { value: number | nu
 
 /** Odometer: digits in individual cells, like a mechanical counter. */
 export const Odometer = ({ km }: { km: number }) => {
-    const digits = String(Math.max(0, Math.round(km))).padStart(6, '0').split('');
+    const digits = String(Math.max(0, Math.round(km)) % 1000000).padStart(6, '0').slice(-6).split('');
     const whole = digits.slice(0, -1);
     const lastDigit = digits[digits.length - 1];
-    const cell = (d: string, light: boolean) => (
-        <span style={{ fontFamily: mono, fontSize: 28, fontWeight: 700, width: 26, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', background: light ? '#FFFFFF' : '#000', color: light ? '#000000' : '#FFFFFF', border: `1px solid ${C.line}`, borderRadius: 4 }}>{d}</span>
+    const cell = (d: string, light: boolean, extraHeight = 0) => (
+        <span style={{ fontFamily: mono, fontSize: 30, fontWeight: 700, width: 28, height: 44 + extraHeight, alignSelf: 'flex-end', display: 'flex', alignItems: 'center', justifyContent: 'center', background: light ? '#FFFFFF' : '#000', color: light ? '#000000' : '#FFFFFF', border: `1px solid ${C.line}`, borderRadius: 4 }}>{d}</span>
     );
     return (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }} aria-label={`Hodômetro ${km} km`}>
-            <div style={{ display: 'flex', gap: 3 }}>
+            <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3 }}>
                 {whole.map((d, i) => <React.Fragment key={i}>{cell(d, false)}</React.Fragment>)}
-                <span style={{ fontFamily: mono, fontSize: 28, fontWeight: 700, color: '#FFFFFF', alignSelf: 'flex-end', lineHeight: '40px' }}>,</span>
-                {cell(lastDigit, true)}
+                {cell(lastDigit, true, 4)}
             </div>
             <span style={{ fontFamily: mono, fontSize: 14, color: C.muted, fontWeight: 700 }}>km</span>
         </div>
