@@ -1,50 +1,26 @@
-# Welcome to your Expo app 👋
+# Diário da Moto
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Controle de manutenções, peças, trocas de óleo e abastecimentos da sua moto.
+Feito em React + TypeScript + Vite. Funciona no celular e pode ser instalado na tela inicial (PWA).
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-    npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Rodar no computador
 
 ```bash
-npm run reset-project
+npm install
+npm run dev
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Publicar no GitHub Pages
 
-## Learn more
+1. Crie um repositório no GitHub e envie estes arquivos (`git push` na branch `main`).
+2. No repositório: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. O workflow `.github/workflows/deploy.yml` publica sozinho a cada push.
+4. O endereço fica `https://SEU-USUARIO.github.io/NOME-DO-REPO/`.
 
-To learn more about developing your project with Expo, look at the following resources:
+Também funciona em Netlify, Vercel ou Cloudflare Pages: comando de build `npm run build`, pasta `dist`.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Onde ficam os dados
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Nesta versão os registros ficam salvos **no navegador do aparelho** (localStorage).
+Use **Exportar CSV** no Histórico para fazer backup.
+Para sincronizar entre aparelhos, implemente `pullCloud` e `pushCloud` em `src/sync.ts` com um backend (ex.: Supabase ou Firebase).
