@@ -34,9 +34,9 @@ export const Gauge = ({ value, max, label, unit, display }: { value: number | nu
 
 /** Odometer: digits in individual cells, like a mechanical counter. */
 export const Odometer = ({ km }: { km: number }) => {
-    const safe = Math.max(0, km);
-    const whole = String(Math.floor(safe)).padStart(6, '0').split('');
-    const decimal = Math.floor((safe - Math.floor(safe)) * 10).toString();
+    const digits = String(Math.max(0, Math.round(km))).padStart(6, '0').split('');
+    const whole = digits.slice(0, -1);
+    const lastDigit = digits[digits.length - 1];
     const cell = (d: string, light: boolean) => (
         <span style={{ fontFamily: mono, fontSize: 28, fontWeight: 700, width: 26, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', background: light ? '#FFFFFF' : '#000', color: light ? '#000000' : '#FFFFFF', border: `1px solid ${C.line}`, borderRadius: 4 }}>{d}</span>
     );
@@ -45,7 +45,7 @@ export const Odometer = ({ km }: { km: number }) => {
             <div style={{ display: 'flex', gap: 3 }}>
                 {whole.map((d, i) => <React.Fragment key={i}>{cell(d, false)}</React.Fragment>)}
                 <span style={{ fontFamily: mono, fontSize: 28, fontWeight: 700, color: '#FFFFFF', alignSelf: 'flex-end', lineHeight: '40px' }}>,</span>
-                {cell(decimal, true)}
+                {cell(lastDigit, true)}
             </div>
             <span style={{ fontFamily: mono, fontSize: 14, color: C.muted, fontWeight: 700 }}>km</span>
         </div>
