@@ -40,7 +40,7 @@ export const History = ({ records, onEdit, onDelete }: Props) => {
                             {r.nextDate ? ` · até ${datef(r.nextDate)}` : ''}
                         </div>
                     </div>
-                    <div style={{ fontFamily: mono, fontWeight: 700, fontSize: 16 }}>{brl(r.value)}</div>
+                    <div style={{ fontFamily: mono, fontWeight: 700, fontSize: 16, color: '#FFFFFF' }}>{brl(r.value)}</div>
                     <div style={{ display: 'flex', gap: 4 }}>
                         <button onClick={() => onEdit(r)} style={iconBtn} aria-label="Editar registro" title="Editar">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
@@ -55,7 +55,7 @@ export const History = ({ records, onEdit, onDelete }: Props) => {
     );
 };
 
-const iconBtn: React.CSSProperties = {
+export const iconBtn: React.CSSProperties = {
     width: 34,
     height: 34,
     display: 'inline-flex',
